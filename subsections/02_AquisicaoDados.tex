@@ -1,12 +1,17 @@
-Tendo esta dissertação por objetivo a conceção de uma \textit{pipeline} de aquisição de dados multimodais, é necessário compreender como outros autores adquirem este tipo de dados, em especial os multiespectrais, e como definem o processo.
+Tendo esta dissertação como objetivo a conceção de uma \textit{pipeline} de aquisição de dados multimodais, é necessário compreender como outros autores adquirem este tipo de dados, em especial os multiespectrais, e que protocolos seguem.
 
-Os sensores óticos para deteção de doenças podem ser instalados em diferentes plataformas, desde microscópios a veículos, robôs, UAV, aeronaves e satélites, consoante a escala de observação (Figura~\ref{fig:grafMahlein})~\cite{mahlein:2016}. A resolução espacial depende fortemente da distância entre o sensor e o objeto, pelo que as plataformas aéreas são adequadas sobretudo à deteção de focos de doença no campo ou de fases avançadas da infeção. Para detetar sintomas, folhas ou plantas doentes individualmente, são preferíveis plataformas proximais~\cite{mahlein:2016}.
+Os sensores óticos para a deteção de doenças podem ser instalados em diferentes plataformas, desde microscópios até veículos, robôs, UAV, aeronaves e satélites, consoante a escala de observação (Figura~\ref{fig:grafMahlein})~\cite{mahlein:2016}. A resolução espacial depende fortemente da distância entre o sensor e o objeto, pelo que as plataformas aéreas são adequadas sobretudo à deteção de focos de doença no campo ou de fases avançadas da infeção. Para detetar sintomas, folhas ou plantas doentes individualmente, são preferíveis plataformas proximais~\cite{mahlein:2016}.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.75\textwidth]{pics/grafMahlein.png}
-\caption{Tecnologias de sensores para a deteção e identificação automatizada de doenças, em diferentes escalas. Adaptado de Mahlein~\cite{mahlein:2016}, com recurso a IA (Nano Banana).}
+\caption{Tecnologias de sensores para a deteção e identificação automatizada de doenças, em diferentes escalas. Adaptado de Mahlein~\cite{mahlein:2016}, com recurso a ferramentas de IA.}
 \label{fig:grafMahlein}
 \end{figure}
 
-De seguida, analisa-se como diferentes estudos adquiriram imagens para a deteção de doenças.
+Uma vez que neste trabalho se pretende observar sintomas em árvores identificadas individualmente, opta-se por uma aquisição proximal. Esta escolha privilegia o detalhe em relação à área coberta, mas exige um protocolo que fixe a distância, o ângulo e a posição de captura, para reduzir a variabilidade entre operadores~\cite{liu:2026}.
+
+De seguida, analisa-se de que forma diferentes estudos adquiriram imagens para a deteção de doenças.
+
+
+
