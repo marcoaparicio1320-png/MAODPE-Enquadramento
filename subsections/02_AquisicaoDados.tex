@@ -19,3 +19,34 @@ Também Chandel et al.~\cite{chandel:2021} recorrem a UAV, em macieiras. Adquiri
 
 Estes estudos mostram a utilidade dos UAV para observar e mapear o pomar. Contudo, a deteção de sintomas iniciais ou localizados tende a piorar à medida que aumenta a escala de observação~\cite{liu:2026}, e a vista aérea sacrifica o detalhe de folhas e caules~\cite{saccuti:2025}. Como referência, Fernández et al. obtiveram 0,10~cm/píxel com uma câmara multiespectral a 1,5~m das plantas, em estufa~\cite{fernandez:2021}. Uma vez que neste trabalho se pretende observar sintomas em árvores identificadas individualmente, opta-se por uma aquisição proximal, que permite captar lateralmente a copa. Esta opção implica uma menor área coberta e exige um protocolo que fixe a distância, o ângulo e a posição de captura, para reduzir a variabilidade entre operadores~\cite{liu:2026}. Como trabalho futuro, as deteções associadas a cada árvore poderão ser usadas para criar um mapa de calor da infeção no pomar.
 
+No que diz respeito aos sensores proximais, foram analisados artigos que os utilizam em diferentes contextos, como pomares e estufas. Cada um recorre a sensores e protocolos distintos, que foram analisados para identificar as opções mais adequadas a uma \textit{pipeline} de aquisição e estruturação fiável e replicável.
+
+Porto et al.~\cite{porto:2026} descrevem com pormenor o processo de aquisição e estruturação de imagens multiespetrais num pomar de laranjeiras. Por abordar diretamente o tema central desta dissertação, este artigo serve de principal termo de comparação com os restantes.
+
+A cultura estudada foi a laranjeira, num pomar com árvores infetadas com Huanglongbing (HLB). Tanto Porto et al.~\cite{porto:2026} como Edizkan et al.~\cite{edizkan:2026} apontam a escassez de \textit{datasets} disponíveis nas áreas que abordam. Também para a estenfiliose não foi identificado, na pesquisa realizada, qualquer \textit{dataset} multiespetral ou multimodal.
+
+Porto et al.~\cite{porto:2026} utilizaram uma câmara \textit{multi-lens} Sony Alpha 7R2 Sextuple (Figura~\ref{fig:camaraPorto:a}). As bandas resultam da combinação do filtro de Bayer da câmara com filtros próprios em cada uma das seis lentes, num total de 14 bandas entre os 405 e os 850~nm. Esta gama abrange o visível e o infravermelho próximo, regiões cuja relevância foi discutida na secção anterior.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[height=4.5cm,width=\textwidth,keepaspectratio]{pics/camaraPorto.jpg}
+    \caption{Sony Alpha 7R2 Sextuple~\cite{porto:2026}.}
+    \label{fig:camaraPorto:a}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[height=4.5cm,width=\textwidth,keepaspectratio]{pics/cmsv4.jpg}
+    \caption{SILIOS CMS4-V.}
+    \label{fig:camaraPorto:b}
+\end{subfigure}
+\caption{Exemplos de câmaras multiespetrais com várias lentes (a) e com uma só abertura (b).}
+\label{fig:camaraPorto}
+\end{figure}
+
+Como cada lente observa a cena de um ponto ligeiramente diferente, surge paralaxe entre bandas, agravada pela estrutura tridimensional da copa. Por esse motivo, é necessário o registo das imagens (\textit{image registration}), que, segundo os autores, pode não eliminar todo o desalinhamento~\cite{porto:2026}.
+
+Este problema pode ser evitado com uma câmara de uma só abertura e filtro em mosaico, como a SILIOS CMS4-V (Figura~\ref{fig:camaraPorto:b}), utilizada por Rou\v{s} et al.~\cite{rous:2023}. Em contrapartida, cada banda é amostrada apenas em parte dos píxeis do sensor, o que reduz a resolução espacial e exige \textit{demosaicing}. Estes aspetos são abordados em maior detalhe mais à frente.
+
