@@ -6,7 +6,7 @@ Os sensores óticos para a deteção de doenças podem ser instalados em diferen
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.75\textwidth]{pics/grafMahlein.png}
+\includegraphics[width=0.6\textwidth]{pics/grafMahlein.png}
 \caption{Tecnologias de sensores para a deteção e identificação automatizada de doenças, em diferentes escalas. Adaptado de Mahlein~\cite{mahlein:2016}, com recurso a ferramentas de IA.}
 \label{fig:grafMahlein}
 \end{figure}
@@ -93,13 +93,13 @@ A aquisição regular e padronizada das imagens é difícil de garantir sem um s
 
 Atendendo a isto, às irregularidades do terreno e à necessidade de um protocolo de aquisição padronizado e replicável, deve ser estudada uma forma de ajustar o tripé ou suporte da câmara com base nas características do pomar. Postes ou outros elementos fixos podem servir de referência para fazer a aquisição nos mesmos pontos em dias diferentes.
 
-Outra questão na aquisição é a inclinação da câmara em relação à planta. Em imagens de copas, Porto et al.~\cite{porto:2026} não referem a utilização de vários ângulos, e Saccuti et al.~\cite{saccuti:2025} mantêm uma vista frontal, variando apenas a orientação horizontal da câmara sem mover o tripé. Já Edizkan et al.~\cite{edizkan:2026} fotografam as plantas com três ângulos diferentes (0\textdegree, 5\textdegree{} e 15\textdegree), para observar os sintomas de outras perspetivas. Também Vélez et al.~\cite{Velez:2023}, em voos sobre uma vinha, utilizaram ângulos de 0\textdegree, 30\textdegree{} e 45\textdegree.
+Outra questão na aquisição é a inclinação da câmara em relação à planta. Em imagens de copas, Porto et al.~\cite{porto:2026} não referem a utilização de vários ângulos, e Saccuti et al.~\cite{saccuti:2025} mantêm uma vista frontal, variando apenas a orientação horizontal da câmara sem mover o tripé. Já Edizkan et al.~\cite{edizkan:2026} fotografam as plantas com três ângulos diferentes (0\textdegree, 5\textdegree{} e 15\textdegree), para observar os sintomas de outras perspetivas. Também Vélez et al.~\cite{velez:2023}, em voos sobre uma vinha, utilizaram ângulos de 0\textdegree, 30\textdegree{} e 45\textdegree.
 
 Apesar de este trabalho se focar na aquisição de imagens de copas, o uso de diferentes ângulos pode permitir visualizar aspetos que não seriam visíveis numa vista direta e aumentar a diversidade de imagens no \textit{dataset}.
 
 \subsubsection{Iluminação}
 
-Sob luz natural, a radiação varia ao longo do dia e entre sessões, pelo que a mesma folha pode apresentar valores diferentes em imagens distintas. Os painéis de refletância, superfícies de refletância conhecida, permitem converter os valores dos píxeis em refletância, reduzindo o efeito das variações de iluminação. Fernández et al.~\cite{fernandez:2021} fotografaram um painel branco antes da aquisição para este efeito, e Bagheri~\cite{bagheri:2020} utilizou uma placa branca de Teflon. Também Saccuti et al.~\cite{saccuti:2025} fotografaram um painel de calibração antes de iniciarem a aquisição em cada nova vinha e recorreram a um sensor de luz incidente, embora reconheçam que este pode ter ficado obstruído em alguns casos devido ao pouco espaço entre fileiras. Chandel et al.~\cite{chandel:2021} usaram igualmente um painel e um sensor de luz, e Vélez et al.~\cite{Velez:2023} um painel de calibração. Já Rou\v{s} et al.~\cite{rous:2023} normalizaram as bandas com base numa placa branca.
+Sob luz natural, a radiação varia ao longo do dia e entre sessões, pelo que a mesma folha pode apresentar valores diferentes em imagens distintas. Os painéis de refletância, superfícies de refletância conhecida, permitem converter os valores dos píxeis em refletância, reduzindo o efeito das variações de iluminação. Fernández et al.~\cite{fernandez:2021} fotografaram um painel branco antes da aquisição para este efeito, e Bagheri~\cite{bagheri:2020} utilizou uma placa branca de Teflon. Também Saccuti et al.~\cite{saccuti:2025} fotografaram um painel de calibração antes de iniciarem a aquisição em cada nova vinha e recorreram a um sensor de luz incidente, embora reconheçam que este pode ter ficado obstruído em alguns casos devido ao pouco espaço entre fileiras. Chandel et al.~\cite{chandel:2021} usaram igualmente um painel e um sensor de luz, e Vélez et al.~\cite{velez:2023} um painel de calibração. Já Rou\v{s} et al.~\cite{rous:2023} normalizaram as bandas com base numa placa branca.
 
 Pelo contrário, Porto et al.~\cite{porto:2026} adquiriram as imagens sob luz natural, com o ISO fixo em 100 e o tempo de exposição ajustado manualmente, sem aplicar calibração radiométrica. Os seus valores são, por isso, menos comparáveis entre sessões. Também Edizkan et al.~\cite{edizkan:2026} não indicam qualquer calibração, referindo apenas o ajuste manual do contraste e do brilho da câmara para corrigir a sobre-exposição. Assim, é aconselhável utilizar um painel de refletância em cada sessão de aquisição, para permitir a correção radiométrica e a comparação entre imagens.
 
@@ -123,7 +123,7 @@ Para evitar o registo manual, poderia ser criado um sistema baseado em MQTT, um 
 
 \subsubsection{Estruturação e composição do \textit{dataset}}
 
-A estruturação dos dados é descrita de forma sucinta nos artigos analisados, mas observam-se padrões comuns. As bandas são guardadas em ficheiros separados: Porto et al.~\cite{porto:2026} organizam as imagens em 14 pastas, uma por banda, Saccuti et al.~\cite{saccuti:2025} guardam uma imagem por banda e Vélez et al.~\cite{Velez:2023} um ficheiro \textit{tif} por banda, enquanto Edizkan et al.~\cite{edizkan:2026} separam as imagens por modalidade. A distinção entre classes faz-se por pastas em Porto et al., no nome do ficheiro em Edizkan et al. e num ficheiro de anotações em Saccuti et al. Porto et al. e Saccuti et al. separam ainda os dados brutos dos processados. Os nomes dos ficheiros codificam informação relevante: Edizkan et al. incluem a classe, o dia do ensaio, a câmara, o filtro, o ângulo e o vaso, e Vélez et al. o número da imagem e da banda. Nos artigos analisados, a data de calendário não consta do nome dos ficheiros. Edizkan et al. assinalam ainda que o seu \textit{dataset} não inclui parâmetros ambientais, como a intensidade da luz e a humidade.
+A estruturação dos dados é descrita de forma sucinta nos artigos analisados, mas observam-se padrões comuns. As bandas são guardadas em ficheiros separados: Porto et al.~\cite{porto:2026} organizam as imagens em 14 pastas, uma por banda, Saccuti et al.~\cite{saccuti:2025} guardam uma imagem por banda e Vélez et al.~\cite{velez:2023} um ficheiro \textit{tif} por banda, enquanto Edizkan et al.~\cite{edizkan:2026} separam as imagens por modalidade. A distinção entre classes faz-se por pastas em Porto et al., no nome do ficheiro em Edizkan et al. e num ficheiro de anotações em Saccuti et al. Porto et al. e Saccuti et al. separam ainda os dados brutos dos processados. Os nomes dos ficheiros codificam informação relevante: Edizkan et al. incluem a classe, o dia do ensaio, a câmara, o filtro, o ângulo e o vaso, e Vélez et al. o número da imagem e da banda. Nos artigos analisados, a data de calendário não consta do nome dos ficheiros. Edizkan et al. assinalam ainda que o seu \textit{dataset} não inclui parâmetros ambientais, como a intensidade da luz e a humidade.
 
 Para a criação de um bom \textit{dataset} é desejável um volume elevado de imagens, tipicamente na ordem dos milhares. Isto deve-se à necessidade de representar diferentes cenas, com diversas características, como diferentes condições de luz, posições e, neste caso, folhas. Porto et al.~\cite{porto:2026} fizeram a aquisição em duas campanhas distintas, uma em agosto de 2023, no inverno, e outra em novembro de 2024, na primavera, com duração de quatro e três dias, respetivamente, entre as 9h30 e as 16h30. Apesar disso, obtiveram apenas cerca de 3000 imagens no total~\cite{porto:2026}.
 
@@ -131,26 +131,28 @@ Já Edizkan et al.~\cite{edizkan:2026} adquiriram imagens ao longo de 29 dias, o
 
 É também desejável que as classes sejam equilibradas, para evitar que o modelo favoreça a classe com mais exemplos. Edizkan et al.~\cite{edizkan:2026} usaram um número semelhante de plantas saudáveis (167) e inoculadas (180), embora as imagens das plantas inoculadas representem cerca de 61\% do total. No conjunto de Porto et al.~\cite{porto:2026}, cerca de 56\% das imagens correspondem a árvores com HLB. Também Saccuti et al.~\cite{saccuti:2025} apontam o desequilíbrio entre plantas saudáveis e doentes como uma limitação do seu \textit{dataset}.
 
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\begin{landscape}
-\begin{table}[p]
+A Tabela~\ref{tab:aquisicao} resume as aquisições dos estudos analisados.
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+\begin{table}[!htbp]
 \centering
 \caption{Comparação das aquisições dos estudos analisados (n.i. = não indicado no artigo).}
 \label{tab:aquisicao}
-\footnotesize
-\begin{tabularx}{\linewidth}{@{}p{1.6cm}YYYYYYY@{}}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{0.6cm}YYYYYYY@{}}
 \toprule
 Ref. & Cultura (doença), ambiente & Canais & Distância & Ângulos & Suporte & Calibração & Anotação \\
 \midrule
 \cite{porto:2026} & Laranjeira (HLB), pomar & 14 bandas, 405--850~nm & $\approx$1,5~m & n.i. & À mão & Não aplicada & Especialistas, por imagem \\
-\cite{edizkan:2026} & Tomate e pimento (ToBRFV), estufa & RGB; VNIR 400--1100~nm; 800 e 1000~nm & Constante (valor n.i.) & 0\textdegree, 5\textdegree, 15\textdegree & Plataforma móvel com roletes & n.i. & Inoculação e RT-qPCR \\
+\cite{edizkan:2026} & Tomate e pimento (ToBRFV), estufa & RGB; VNIR (400--1100, 800 e 1000~nm) & Constante (valor n.i.) & 0\textdegree, 5\textdegree, 15\textdegree & Plataforma com roletes & n.i. & Inoculação e RT-qPCR \\
 \cite{saccuti:2025} & Videira (FD e Esca), vinha & 5 bandas e pancromática & n.i. & Frontal, orientação horizontal variável & Tripé & Painel e sensor de luz & Agrónomos, por planta \\
-\cite{fernandez:2021} & Pepino (oídio), estufa & 5 bandas & 1,5~m & n.i. & Carrinho com braço & Painel branco & Píxeis \\
-\cite{rous:2023} & Macieira (sarna), pomar & 8 bandas, 545--816~nm, e pancromática & n.i. & n.i. & Tripé & Placa branca (canal pancromático) & Peritos, por área \\
-\cite{bagheri:2020} & Pereira (fogo bacteriano), pomar & 3 bandas (verde, vermelho, NIR) & 30~cm (folhas); 20~m (UAV) & n.i. & UAV; folhas n.i. & Placa de Teflon & Especialista e cultura seletiva \\
+\cite{fernandez:2021} & Pepino (oídio), estufa & 5 bandas & 1,5~m & n.i. & Carrinho com braço & Painel branco & Seleção manual de píxeis \\
+\cite{rous:2023} & Macieira (sarna), pomar & 8 bandas (545--816~nm) e pancromática & n.i. & n.i. & Tripé & Placa branca & Peritos, por área \\
+\cite{bagheri:2020} & Pereira (fogo bacteriano), pomar & 3 bandas (verde, vermelho, NIR) & 30~cm (folhas); 20~m (UAV) & n.i. & UAV; folhas n.i. & Placa de Teflon & Especialistas e cultura seletiva \\
 \cite{chandel:2021} & Macieira (oídio), pomar & RGB e 5 bandas & 10--20~m & n.i. & UAV & Painel e sensor de luz & n.i. \\
-\cite{Velez:2023} & Videira (\textit{Botrytis}), vinha & 5 bandas & 30~m & 0\textdegree, 30\textdegree, 45\textdegree & UAV & Painel & Localização GNSS dos cachos \\
+\cite{velez:2023} & Videira (\textit{Botrytis}), vinha & 5 bandas & 30~m & 0\textdegree, 30\textdegree, 45\textdegree & UAV & Painel & Localização GNSS dos cachos \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\end{landscape}
