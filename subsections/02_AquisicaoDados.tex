@@ -1,5 +1,7 @@
 Tendo esta dissertação como objetivo a conceção de uma \textit{pipeline} de aquisição de dados multimodais, é necessário compreender como outros autores adquirem este tipo de dados, em especial os multiespectrais, e que protocolos seguem.
 
+\subsubsection{Plataformas e aquisição aérea}
+
 Os sensores óticos para a deteção de doenças podem ser instalados em diferentes plataformas, desde microscópios até veículos, robôs, UAV, aeronaves e satélites, consoante a escala de observação (Figura~\ref{fig:grafMahlein})~\cite{mahlein:2016}. A resolução espacial depende fortemente da distância entre o sensor e o objeto, pelo que as plataformas aéreas são adequadas sobretudo à deteção de focos de doença no campo ou de fases avançadas da infeção. Para detetar sintomas, folhas ou plantas doentes individualmente, são preferíveis plataformas proximais~\cite{mahlein:2016}.
 
 \begin{figure}[!htbp]
@@ -18,6 +20,8 @@ Ao nível da copa, o autor utilizou um \textit{Unmanned Aerial Vehicle} (UAV), a
 Também Chandel et al.~\cite{chandel:2021} recorrem a UAV, em macieiras. Adquiriram imagens individuais das árvores em RGB a 10~m (0,30~cm/píxel) e multiespectrais a 15~m (1,10~cm/píxel). Para o mapeamento do pomar, usaram alturas de 10 e 15~m em RGB (0,30 e 0,50~cm/píxel) e de 15 e 20~m em multiespectral (1,10 e 1,40~cm/píxel), e produziram mapas de infestação, sobretudo a partir das imagens RGB~\cite{chandel:2021}. Já em videiras, Vélez et al. disponibilizam um \textit{dataset} multiespectral adquirido por UAV a 30~m, com diferentes ângulos da câmara, que permite também a reconstrução 3D da vinha~\cite{velez:2023}.
 
 Estes estudos mostram a utilidade dos UAV para observar e mapear o pomar. Contudo, a deteção de sintomas iniciais ou localizados tende a piorar à medida que aumenta a escala de observação~\cite{liu:2026}, e a vista aérea sacrifica o detalhe de folhas e caules~\cite{saccuti:2025}. Como referência, Fernández et al. obtiveram 0,10~cm/píxel com uma câmara multiespectral a 1,5~m das plantas, em estufa~\cite{fernandez:2021}. Uma vez que neste trabalho se pretende observar sintomas em árvores identificadas individualmente, opta-se por uma aquisição proximal, que permite captar lateralmente a copa. Esta opção implica uma menor área coberta e exige um protocolo que fixe a distância, o ângulo e a posição de captura, para reduzir a variabilidade entre operadores~\cite{liu:2026}. Como trabalho futuro, as deteções associadas a cada árvore poderão ser usadas para criar um mapa de calor da infeção no pomar.
+
+\subsubsection{Aquisição proximal e câmaras}
 
 No que diz respeito aos sensores proximais, foram analisados artigos que os utilizam em diferentes contextos, como pomares e estufas. Cada um recorre a sensores e protocolos distintos, que foram analisados para identificar as opções mais adequadas a uma \textit{pipeline} de aquisição e estruturação fiável e replicável.
 
@@ -50,19 +54,13 @@ Como cada lente observa a cena de um ponto ligeiramente diferente, surge paralax
 
 Este problema pode ser evitado com uma câmara de uma só abertura e filtro em mosaico, como a SILIOS CMS4-V (Figura~\ref{fig:camaraPorto:b}), utilizada por Rou\v{s} et al.~\cite{rous:2023}. Em contrapartida, cada banda é amostrada apenas em parte dos píxeis do sensor, o que reduz a resolução espacial e exige \textit{demosaicing}. Estes aspetos são abordados em maior detalhe mais à frente.
 
-Para a criação de um bom \textit{dataset} é desejável um volume elevado de imagens, tipicamente na ordem dos milhares. Isto deve-se à necessidade de representar diferentes cenas, com diversas características, como diferentes condições de luz, posições e, neste caso, folhas. Porto et al.~\cite{porto:2026} fizeram a aquisição em duas campanhas distintas, uma em agosto de 2023, no inverno, e outra em novembro de 2024, na primavera, com duração de quatro e três dias, respetivamente, entre as 9h30 e as 16h30. Apesar disso, obtiveram apenas cerca de 3000 imagens no total~\cite{porto:2026}.
-
-Já Edizkan et al.~\cite{edizkan:2026} adquiriram imagens ao longo de 29 dias, obtendo mais de 10 mil imagens por modalidade, num total de 40 716. Apesar de o \textit{dataset} de Porto et al.~\cite{porto:2026} ter cerca de três vezes menos imagens por modalidade, este número pode ser aumentado durante o treino através de \textit{data augmentation}. Todavia, este processo não substitui o volume e a variedade de dados necessários para um bom treino.
-
-É também desejável que as classes sejam equilibradas, para evitar que o modelo favoreça a classe com mais exemplos. Edizkan et al.~\cite{edizkan:2026} usaram um número semelhante de plantas saudáveis (167) e inoculadas (180), embora as imagens das plantas inoculadas representem cerca de 61\% do total. No conjunto de Porto et al.~\cite{porto:2026}, cerca de 56\% das imagens correspondem a árvores com HLB. Também Saccuti et al.~\cite{saccuti:2025} apontam o desequilíbrio entre plantas saudáveis e doentes como uma limitação do seu \textit{dataset}.
+\subsubsection{Ambiente de aquisição}
 
 Rou\v{s} et al.~\cite{rous:2023} e Porto et al.~\cite{porto:2026} procedem à aquisição em pomares reais, o que pode contribuir para a robustez do \textit{dataset} face a diferentes iluminações, uma vez que as imagens de treino são sujeitas aos mesmos problemas da aquisição no dia a dia. Embora se possam usar imagens adquiridas em condições de luz controlada, os modelos treinados apenas com esse tipo de dados podem perder desempenho quando aplicados a imagens de campo~\cite{porto:2026,liu:2026}.
 
 Edizkan et al.~\cite{edizkan:2026} e Fernández et al.~\cite{fernandez:2021} fazem a aquisição em estufas. Apesar de usarem luz natural, esta é condicionada pela própria estrutura da estufa, pelo que estas condições podem não ser representativas de um pomar ao ar livre.
 
-Sob luz natural, a radiação varia ao longo do dia e entre sessões, pelo que a mesma folha pode apresentar valores diferentes em imagens distintas. Os painéis de refletância, superfícies de refletância conhecida, permitem converter os valores dos píxeis em refletância, reduzindo o efeito das variações de iluminação. Fernández et al.~\cite{fernandez:2021} fotografaram um painel branco antes da aquisição para este efeito, e Bagheri~\cite{bagheri:2020} utilizou uma placa branca de Teflon. Também Saccuti et al.~\cite{saccuti:2025} fotografaram um painel de calibração antes de iniciarem a aquisição em cada nova vinha e recorreram a um sensor de luz incidente, embora reconheçam que este pode ter ficado obstruído em alguns casos devido ao pouco espaço entre fileiras. Chandel et al.~\cite{chandel:2021} usaram igualmente um painel e um sensor de luz, e Vélez et al.~\cite{Velez:2023} um painel de calibração. Já Rou\v{s} et al.~\cite{rous:2023} normalizaram as bandas com base numa placa branca.
-
-Pelo contrário, Porto et al.~\cite{porto:2026} adquiriram as imagens sob luz natural, com o ISO fixo em 100 e o tempo de exposição ajustado manualmente, sem aplicar calibração radiométrica. Os seus valores são, por isso, menos comparáveis entre sessões. Também Edizkan et al.~\cite{edizkan:2026} não indicam qualquer calibração, referindo apenas o ajuste manual do contraste e do brilho da câmara para corrigir a sobre-exposição. Assim, é aconselhável utilizar um painel de refletância em cada sessão de aquisição, para permitir a correção radiométrica e a comparação entre imagens.
+\subsubsection{Distância, suporte e ângulo}
 
 Sendo ideal a aquisição proximal, é necessário entender quais as distâncias de aquisição utilizadas e de que forma influenciam as imagens adquiridas. Uma maior distância permite abranger uma área maior, mas cada píxel passa a representar uma área maior, com perda de detalhe~\cite{mahlein:2016}. Porto et al.~\cite{porto:2026} fazem a aquisição a cerca de 1,5~m das árvores, e Fernández et al.~\cite{fernandez:2021} a 1,5~m acima de plantas de pepino, em estufa. A distância adequada depende da câmara e da ótica selecionadas. Porto et al., por exemplo, fotografaram um alvo a diferentes distâncias e regulações de foco para determinar o foco mais adequado a cada distância~\cite{porto:2026}. Na Figura~\ref{fig:foco} é possível observar um teste deste tipo.
 
@@ -91,3 +89,68 @@ Neste teste preliminar, realizado com câmaras diferentes da que se pretende usa
 
 A distância pode ainda variar com as condições de cultivo, como o espaçamento entre fileiras. Mesmo em árvores plantadas com espaçamento regular, o crescimento irregular da copa faz variar a distância entre a câmara, posicionada num ponto fixo ao longo da fileira, e a folhagem~\cite{porto:2026}.
 
+A aquisição regular e padronizada das imagens é difícil de garantir sem um suporte físico. Porto et al.~\cite{porto:2026} fotografaram com a câmara na mão, a cerca de 1,5~m das árvores, o que torna a aquisição flexível, mas dificulta a repetição exata da distância e do ponto de vista. Já Saccuti et al.~\cite{saccuti:2025} utilizaram um tripé para suportar a câmara. Já no caso das estufas, Edizkan et al.~\cite{edizkan:2026} e Fernández et al.~\cite{fernandez:2021} recorreram a estruturas móveis. Fernández et al. utilizaram um carrinho que se desloca pela estufa, com um braço que fixa a câmara na extremidade, à distância mencionada anteriormente. Edizkan et al. construíram uma plataforma com roletes que percorre as mesas onde estão os vasos, mantendo uma distância constante e permitindo ajustar a altura e o ângulo da câmara. Marcas coladas na lateral da mesa asseguravam o mesmo posicionamento em cada vaso.
+
+Atendendo a isto, às irregularidades do terreno e à necessidade de um protocolo de aquisição padronizado e replicável, deve ser estudada uma forma de ajustar o tripé ou suporte da câmara com base nas características do pomar. Postes ou outros elementos fixos podem servir de referência para fazer a aquisição nos mesmos pontos em dias diferentes.
+
+Outra questão na aquisição é a inclinação da câmara em relação à planta. Em imagens de copas, Porto et al.~\cite{porto:2026} não referem a utilização de vários ângulos, e Saccuti et al.~\cite{saccuti:2025} mantêm uma vista frontal, variando apenas a orientação horizontal da câmara sem mover o tripé. Já Edizkan et al.~\cite{edizkan:2026} fotografam as plantas com três ângulos diferentes (0\textdegree, 5\textdegree{} e 15\textdegree), para observar os sintomas de outras perspetivas. Também Vélez et al.~\cite{Velez:2023}, em voos sobre uma vinha, utilizaram ângulos de 0\textdegree, 30\textdegree{} e 45\textdegree.
+
+Apesar de este trabalho se focar na aquisição de imagens de copas, o uso de diferentes ângulos pode permitir visualizar aspetos que não seriam visíveis numa vista direta e aumentar a diversidade de imagens no \textit{dataset}.
+
+\subsubsection{Iluminação}
+
+Sob luz natural, a radiação varia ao longo do dia e entre sessões, pelo que a mesma folha pode apresentar valores diferentes em imagens distintas. Os painéis de refletância, superfícies de refletância conhecida, permitem converter os valores dos píxeis em refletância, reduzindo o efeito das variações de iluminação. Fernández et al.~\cite{fernandez:2021} fotografaram um painel branco antes da aquisição para este efeito, e Bagheri~\cite{bagheri:2020} utilizou uma placa branca de Teflon. Também Saccuti et al.~\cite{saccuti:2025} fotografaram um painel de calibração antes de iniciarem a aquisição em cada nova vinha e recorreram a um sensor de luz incidente, embora reconheçam que este pode ter ficado obstruído em alguns casos devido ao pouco espaço entre fileiras. Chandel et al.~\cite{chandel:2021} usaram igualmente um painel e um sensor de luz, e Vélez et al.~\cite{Velez:2023} um painel de calibração. Já Rou\v{s} et al.~\cite{rous:2023} normalizaram as bandas com base numa placa branca.
+
+Pelo contrário, Porto et al.~\cite{porto:2026} adquiriram as imagens sob luz natural, com o ISO fixo em 100 e o tempo de exposição ajustado manualmente, sem aplicar calibração radiométrica. Os seus valores são, por isso, menos comparáveis entre sessões. Também Edizkan et al.~\cite{edizkan:2026} não indicam qualquer calibração, referindo apenas o ajuste manual do contraste e do brilho da câmara para corrigir a sobre-exposição. Assim, é aconselhável utilizar um painel de refletância em cada sessão de aquisição, para permitir a correção radiométrica e a comparação entre imagens.
+
+A aquisição deve ainda ser feita durante o dia, uma vez que a câmara é passiva e depende da radiação solar. Nos estudos em campo, Porto et al.~\cite{porto:2026} adquiriram imagens entre as 9h30 e as 16h30, e Bagheri~\cite{bagheri:2020} entre as 10h e as 14h com céu limpo. Restringir a aquisição a uma janela horária e registar a radiação incidente em cada sessão facilita a comparação entre dias.
+
+\subsubsection{Anotação}
+
+A anotação (\textit{ground truth}) determina o que o modelo consegue aprender, pelo que a forma como é obtida condiciona a qualidade do \textit{dataset}. Nos estudos analisados, a doença é frequentemente identificada por especialistas no próprio local. Porto et al.~\cite{porto:2026} fotografaram árvores que tinham sido previamente identificadas como sintomáticas por uma equipa de especialistas que as inspecionou a pé; Saccuti et al.~\cite{saccuti:2025} contaram com agrónomos para identificar as plantas doentes e saudáveis antes da aquisição; e Rou\v{s} et al.~\cite{rous:2023} recorreram a peritos para localizar as áreas com sarna, anotadas depois ao nível do píxel. Esta abordagem depende da avaliação visual e, por isso, de sintomas já visíveis, podendo conduzir a erros de identificação. Bagheri~\cite{bagheri:2020} combinou a opinião de especialistas com um teste de cultura seletiva em laboratório, e Edizkan et al.~\cite{edizkan:2026} confirmaram a infeção por RT-qPCR.
+
+Uma alternativa é a inoculação mecânica, usada por Edizkan et al.~\cite{edizkan:2026}, que inocularam as plantas com um isolado confirmado do vírus e repetiram a inoculação uma semana depois, mantendo as plantas saudáveis e infetadas em estufas separadas. Neste caso, a data de infeção é conhecida e as imagens podem ser adquiridas desde o dia da inoculação, ao longo de 29 dias. O especialista deixa assim de ser a única fonte de anotação, ao contrário do que acontece nos pomares.
+
+Uma vez que se pretende detetar precocemente a doença, conhecer antecipadamente o estado das plantas a fotografar seria uma vantagem, pois permitiria anotar imagens de árvores ainda assintomáticas, que um especialista não identificaria visualmente. No entanto, a inoculação em pomares de produção levanta dificuldades práticas e de autorização, pelo que, neste trabalho, a anotação dependerá da inspeção visual por especialistas, idealmente complementada por confirmação laboratorial sempre que possível. Esta limitação deve ser considerada na interpretação dos resultados, uma vez que árvores anotadas como saudáveis podem já estar infetadas sem sintomas visíveis.
+
+\subsubsection{Dados ambientais e metadados}
+
+No caso da estenfiliose, a infeção é favorecida por temperaturas entre os 20 e os 25~\textdegree C e requer um período mínimo de 6 horas de molhamento das folhas~\cite{diogo:2024}. Estas variáveis permitem relacionar o aparecimento dos sintomas com o histórico de condições favoráveis à doença, pelo que devem ser registadas em conjunto com as imagens.
+
+Os metadados são igualmente importantes para a rastreabilidade e replicação do protocolo: identificação da árvore, data e hora, posição e ângulo da câmara, distância, estado anotado e painel de refletância utilizado. Porto et al.~\cite{porto:2026} associaram as classes às imagens pela hora de captura, registada em papel e sincronizada com o relógio da câmara, e Saccuti et al.~\cite{saccuti:2025} disponibilizam um ficheiro de anotações com a classificação de cada planta e a vinha correspondente. É também importante manter o registo por árvore e por sessão, porque as leituras ambientais podem funcionar como identificador da sessão em que a imagem foi obtida, o que pode inflacionar o desempenho de modelos que as usam quando os conjuntos de treino e de teste partilham sessões~\cite{kang:2026}.
+
+Para evitar o registo manual, poderia ser criado um sistema baseado em MQTT, um protocolo de mensagens do tipo publicação/subscrição, leve e concebido para dispositivos com poucos recursos e redes de baixa largura de banda~\cite{mqtt:2019}. Os sensores publicariam as leituras (temperatura, humidade relativa, molhamento foliar e radiação) num servidor local, e um programa subscritor, acionado no momento da captura, guardaria essas leituras juntamente com o identificador da imagem, da árvore e o carimbo temporal num ficheiro de metadados. Isto reduziria erros de transcrição e tornaria o protocolo mais fácil de replicar, desde que os relógios dos dispositivos estejam sincronizados.
+
+\subsubsection{Estruturação e composição do \textit{dataset}}
+
+A estruturação dos dados é descrita de forma sucinta nos artigos analisados, mas observam-se padrões comuns. As bandas são guardadas em ficheiros separados: Porto et al.~\cite{porto:2026} organizam as imagens em 14 pastas, uma por banda, Saccuti et al.~\cite{saccuti:2025} guardam uma imagem por banda e Vélez et al.~\cite{Velez:2023} um ficheiro \textit{tif} por banda, enquanto Edizkan et al.~\cite{edizkan:2026} separam as imagens por modalidade. A distinção entre classes faz-se por pastas em Porto et al., no nome do ficheiro em Edizkan et al. e num ficheiro de anotações em Saccuti et al. Porto et al. e Saccuti et al. separam ainda os dados brutos dos processados. Os nomes dos ficheiros codificam informação relevante: Edizkan et al. incluem a classe, o dia do ensaio, a câmara, o filtro, o ângulo e o vaso, e Vélez et al. o número da imagem e da banda. Nos artigos analisados, a data de calendário não consta do nome dos ficheiros. Edizkan et al. assinalam ainda que o seu \textit{dataset} não inclui parâmetros ambientais, como a intensidade da luz e a humidade.
+
+Para a criação de um bom \textit{dataset} é desejável um volume elevado de imagens, tipicamente na ordem dos milhares. Isto deve-se à necessidade de representar diferentes cenas, com diversas características, como diferentes condições de luz, posições e, neste caso, folhas. Porto et al.~\cite{porto:2026} fizeram a aquisição em duas campanhas distintas, uma em agosto de 2023, no inverno, e outra em novembro de 2024, na primavera, com duração de quatro e três dias, respetivamente, entre as 9h30 e as 16h30. Apesar disso, obtiveram apenas cerca de 3000 imagens no total~\cite{porto:2026}.
+
+Já Edizkan et al.~\cite{edizkan:2026} adquiriram imagens ao longo de 29 dias, obtendo mais de 10 mil imagens por modalidade, num total de 40 716. Apesar de o \textit{dataset} de Porto et al.~\cite{porto:2026} ter cerca de três vezes menos imagens por modalidade, este número pode ser aumentado durante o treino através de \textit{data augmentation}. Todavia, este processo não substitui o volume e a variedade de dados necessários para um bom treino.
+
+É também desejável que as classes sejam equilibradas, para evitar que o modelo favoreça a classe com mais exemplos. Edizkan et al.~\cite{edizkan:2026} usaram um número semelhante de plantas saudáveis (167) e inoculadas (180), embora as imagens das plantas inoculadas representem cerca de 61\% do total. No conjunto de Porto et al.~\cite{porto:2026}, cerca de 56\% das imagens correspondem a árvores com HLB. Também Saccuti et al.~\cite{saccuti:2025} apontam o desequilíbrio entre plantas saudáveis e doentes como uma limitação do seu \textit{dataset}.
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{landscape}
+\begin{table}[p]
+\centering
+\caption{Comparação das aquisições dos estudos analisados (n.i. = não indicado no artigo).}
+\label{tab:aquisicao}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{1.6cm}YYYYYYY@{}}
+\toprule
+Ref. & Cultura (doença), ambiente & Canais & Distância & Ângulos & Suporte & Calibração & Anotação \\
+\midrule
+\cite{porto:2026} & Laranjeira (HLB), pomar & 14 bandas, 405--850~nm & $\approx$1,5~m & n.i. & À mão & Não aplicada & Especialistas, por imagem \\
+\cite{edizkan:2026} & Tomate e pimento (ToBRFV), estufa & RGB; VNIR 400--1100~nm; 800 e 1000~nm & Constante (valor n.i.) & 0\textdegree, 5\textdegree, 15\textdegree & Plataforma móvel com roletes & n.i. & Inoculação e RT-qPCR \\
+\cite{saccuti:2025} & Videira (FD e Esca), vinha & 5 bandas e pancromática & n.i. & Frontal, orientação horizontal variável & Tripé & Painel e sensor de luz & Agrónomos, por planta \\
+\cite{fernandez:2021} & Pepino (oídio), estufa & 5 bandas & 1,5~m & n.i. & Carrinho com braço & Painel branco & Píxeis \\
+\cite{rous:2023} & Macieira (sarna), pomar & 8 bandas, 545--816~nm, e pancromática & n.i. & n.i. & Tripé & Placa branca (canal pancromático) & Peritos, por área \\
+\cite{bagheri:2020} & Pereira (fogo bacteriano), pomar & 3 bandas (verde, vermelho, NIR) & 30~cm (folhas); 20~m (UAV) & n.i. & UAV; folhas n.i. & Placa de Teflon & Especialista e cultura seletiva \\
+\cite{chandel:2021} & Macieira (oídio), pomar & RGB e 5 bandas & 10--20~m & n.i. & UAV & Painel e sensor de luz & n.i. \\
+\cite{Velez:2023} & Videira (\textit{Botrytis}), vinha & 5 bandas & 30~m & 0\textdegree, 30\textdegree, 45\textdegree & UAV & Painel & Localização GNSS dos cachos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
